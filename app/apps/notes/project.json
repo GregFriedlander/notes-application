@@ -8,9 +8,7 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/notes",
@@ -23,9 +21,7 @@
             "input": "apps/notes/public"
           }
         ],
-        "styles": [
-          "apps/notes/src/styles.scss"
-        ]
+        "styles": ["apps/notes/src/styles.scss"]
       },
       "configurations": {
         "production": {
@@ -59,7 +55,8 @@
           "buildTarget": "notes:build:production"
         },
         "development": {
-          "buildTarget": "notes:build:development"
+          "buildTarget": "notes:build:development",
+          "proxyConfig": "proxy.config.json"
         }
       }
     },

@@ -1,13 +1,25 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { HealthApiService } from './core/api/health-api.service';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  imports: [AsyncPipe],
+  template: `
+    <main>
+      <h1>Nurse Notes</h1>
+
+      @if (health$ | async; as health) {
+        <p>API status: {{ health.status }}</p>
+        <p>Service: {{ health.service }}</p>
+      } @else {
+        <p>Checking API connection...</p>
+      }
+    </main>
+  `,
 })
 export class App {
-  protected title = 'notes';
+  private readonly healthApi = inject(HealthApiService);
+
+  protected readonly health$ = this.healthApi.getHealth();
 }
